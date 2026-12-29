@@ -1,5 +1,5 @@
 # Build stage
-FROM node:22.23.4-alpine AS builder
+FROM node:24.24.0-alpine AS builder
 
 WORKDIR /app
 
@@ -20,7 +20,7 @@ COPY . .
 RUN npm run build
 
 # Production stage
-FROM nginx:alpine
+FROM nginx:1.30.9-alpine
 
 # IPv6 listen 자동 설정 스크립트는 apk로 패키지 저장소 조회를 시도해 폐쇄망에서 기동이 약 2분 지연된다.
 # default.conf를 커스텀 설정으로 교체하므로 이 스크립트는 항상 변경 없이 종료된다 → 제거해도 동작 차이 없음.

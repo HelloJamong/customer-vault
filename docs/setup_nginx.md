@@ -20,7 +20,7 @@
 ```yaml
 services:
   proxy:
-    image: nginx:alpine
+    image: nginx:1.30.9-alpine
     container_name: customer_proxy
     volumes:
       - ./proxy/nginx.conf:/etc/nginx/nginx.conf:ro

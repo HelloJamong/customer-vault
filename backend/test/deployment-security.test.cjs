@@ -157,9 +157,9 @@ case "$*" in
     printf '%s\\n' \\
       "igor0670/customer-storage-backend:\${VERSION:-latest}" \\
       "igor0670/customer-storage-frontend:\${VERSION:-latest}" \\
-      "mariadb:10.11" \\
-      "nginx:alpine" \\
-      "clamav/clamav:1.4.6"
+      "mariadb:10.11.20" \\
+      "nginx:1.30.9-alpine" \\
+      "clamav/clamav:1.4.7"
     exit 0
     ;;
 esac
@@ -243,7 +243,7 @@ test('both compose files configure the internal ClamAV scanner without publishin
     const clamav = serviceBlock(compose, 'clamav');
     const backend = serviceBlock(compose, 'backend');
 
-    assert.match(clamav, /image: clamav\/clamav:1\.4\.6/);
+    assert.match(clamav, /image: clamav\/clamav:1\.4\.7/);
     assert.match(clamav, /- "3310"/);
     assert.doesNotMatch(clamav, /\n {4}ports:\n/);
     assert.match(backend, /CLAMAV_ENABLED: \$\{CLAMAV_ENABLED:-true\}/);

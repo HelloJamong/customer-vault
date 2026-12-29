@@ -270,9 +270,9 @@ docker load -i "$IMAGES_SOURCE"
 for image in \
   "$BACKEND_IMAGE" \
   "$FRONTEND_IMAGE" \
-  "mariadb:10.11" \
-  "nginx:alpine" \
-  "clamav/clamav:1.4.6"; do
+  "mariadb:10.11.20" \
+  "nginx:1.30.9-alpine" \
+  "clamav/clamav:1.4.7"; do
   docker image inspect "$image" >/dev/null 2>&1 || die "Expected image was not found after docker load: $image"
 done
 

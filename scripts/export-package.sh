@@ -106,9 +106,9 @@ log_info "이미지를 tar 파일로 저장 중..."
 docker save -o "$IMAGE_TAR" \
     customer_backend:${VERSION} \
     customer_frontend:${VERSION} \
-    nginx:alpine \
-    mariadb:10.11 \
-    clamav/clamav:1.4.6
+    nginx:1.30.9-alpine \
+    mariadb:10.11.20 \
+    clamav/clamav:1.4.7
 
 log_success "이미지 저장 완료: $(du -h "$IMAGE_TAR" | cut -f1)"
 

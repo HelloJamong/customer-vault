@@ -31,7 +31,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22.23.4
+          node-version: 24.24.0
           cache: npm
           cache-dependency-path: |
             backend/package-lock.json
@@ -210,15 +210,15 @@ jobs:
           V="${{ steps.version.outputs.VERSION }}"
           docker pull "${{ env.BACKEND_IMAGE_NAME }}:$V"
           docker pull "${{ env.FRONTEND_IMAGE_NAME }}:$V"
-          docker pull mariadb:10.11
-          docker pull nginx:alpine
-          docker pull clamav/clamav:1.4.6
+          docker pull mariadb:10.11.20
+          docker pull nginx:1.30.9-alpine
+          docker pull clamav/clamav:1.4.7
           docker save \
             "${{ env.BACKEND_IMAGE_NAME }}:$V" \
             "${{ env.FRONTEND_IMAGE_NAME }}:$V" \
-            mariadb:10.11 \
-            nginx:alpine \
-            clamav/clamav:1.4.6 \
+            mariadb:10.11.20 \
+            nginx:1.30.9-alpine \
+            clamav/clamav:1.4.7 \
             | gzip > "customer-vault-images-$V.tar.gz"
           ls -lh "customer-vault-images-$V.tar.gz"
 

@@ -8,7 +8,7 @@ services:
   # ClamAV 악성코드 검사 엔진
   # ==========================================
   clamav:
-    image: clamav/clamav:1.4.6
+    image: clamav/clamav:1.4.7
     container_name: customer_clamav
     restart: unless-stopped
     expose:
@@ -22,7 +22,7 @@ services:
   # MariaDB 데이터베이스
   # ==========================================
   db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20
     container_name: customer_db
     restart: unless-stopped
     environment:
@@ -120,7 +120,7 @@ services:
   # Nginx 리버스 프록시
   # ==========================================
   proxy:
-    image: nginx:alpine
+    image: nginx:1.30.9-alpine
     container_name: customer_proxy
     restart: unless-stopped
     ports:
