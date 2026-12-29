@@ -11,6 +11,23 @@
 
 ---
 
+## [26.11.5] - 2026-12-29
+
+기능 변경 없이 의존성 취약점을 해소하고 실행 환경을 갱신한 릴리즈입니다. DB 마이그레이션은 없습니다.
+
+### Changed
+
+- **Node.js 24 LTS 전환**: 백엔드·프론트엔드 Docker 이미지와 CI를 22.23.4에서 24.24.0으로 변경 (22는 2027-04-30 지원 종료)
+- **이미지 버전 고정**: `mariadb:10.11` → `mariadb:10.11.20`, `nginx:alpine` → `nginx:1.30.9-alpine`. Compose, 오프라인 번들과 업그레이드 스크립트에 동일하게 적용
+- 메이저 버전 전환 계획 문서 추가 (`docs/major_upgrade_plan.md`)
+
+### Security
+
+- **npm 의존성 취약점 해소**: 백엔드 33건 → 6건(모두 moderate), 프론트엔드 19건 → 0건. `proxy-addr`(IP 위조), `multer`·`body-parser`(서비스 거부), `sanitize-html`(XSS), `axios`, `react-router`, `vite`, `exceljs` 하위 `unzipper` 등 포함. 남은 6건은 `archiver`, `@nestjs/cli` 메이저 전환이 필요해 이후 릴리즈에서 처리
+- **ClamAV 1.4.7**: 1.4.6에서 갱신
+
+---
+
 ## [26.11.4] - 2026-10-23
 
 기능 변경 없이 Node.js 보안 업데이트를 반영한 릴리즈입니다. DB 마이그레이션은 없습니다.
